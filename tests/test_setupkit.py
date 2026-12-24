@@ -6,7 +6,7 @@ import os
 import pytest
 import yaml
 
-from configurator import Configurable, read_yaml, resolve_path, source_name, yaml_active
+from setupkit import Configurable, read_yaml, resolve_path, source_name, yaml_active
 
 
 class Relax(Configurable):

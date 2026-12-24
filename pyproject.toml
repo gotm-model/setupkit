@@ -3,7 +3,7 @@ requires = ["setuptools >= 77"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "configurator"
+name = "setupkit"
 version = "0.1.0"
 authors = [{name = "Bolding & Bruggeman ApS"}]
 description = "Components and add-ons configured from their own YAML file, a key of a shared file, or a dict (shared by GOTM and MBW)"

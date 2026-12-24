@@ -1,4 +1,4 @@
-"""configurator: components and add-ons configured from YAML, shared by GOTM and MBW.
+"""setupkit: components and add-ons configured from YAML, shared by GOTM and MBW.
 
 A component (GOTM's :class:`gotm.Component`, MBW's ``mbw.Component``, an add-on's
 Python class) is configured by its constructor arguments. :class:`Configurable` adds the

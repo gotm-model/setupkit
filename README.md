@@ -1,4 +1,4 @@
-# configurator
+# setupkit
 
 Components and add-ons configured from YAML, in three ways that give the same object:
 
@@ -8,14 +8,14 @@ Components and add-ons configured from YAML, in three ways that give the same ob
 | a YAML file of its own, of any name | `Cls.from_yaml("tpxo.yaml")` |
 | a key of a shared file | `Cls.from_yaml(("setup.yaml", "water_age"))`, nested: `("setup.yaml", "components", "water_age")` |
 
-A class gets this by deriving from `configurator.Configurable`; its constructor's keyword
+A class gets this by deriving from `setupkit.Configurable`; its constructor's keyword
 arguments are the settings. Unknown keys are refused; `active: false` keeps a component's
 file but leaves it out of the run (`yaml_active`); relative paths in the arguments listed
 in `yaml_paths` are taken relative to the YAML file; `Cls.yaml_template()` writes the
 file with every argument and its default.
 
 ```python
-from configurator import Configurable
+from setupkit import Configurable
 
 class Relaxation(Configurable):
     yaml_paths = ("file",)
