@@ -167,12 +167,18 @@ class Configurable:
         arguments (see :func:`read_yaml` for all forms of ``source``; None: all
         defaults)."""
         data, base = read_yaml(source)
-        return cls.from_mapping(data, base, what=source_name(source) if source is not None else None)
+        return cls._from_mapping(data, base)
 
     @classmethod
-    def from_mapping(cls, data: Any, base: Optional[str] = None, what: Optional[str] = None):
+    def from_mapping(cls, data: Any, base: Optional[str] = None):
         """Create the object from a mapping of its constructor arguments (plus
         ``active``); relative paths of :attr:`yaml_paths` are taken relative to ``base``."""
+        return cls._from_mapping(data, base)
+
+    @classmethod
+    def _from_mapping(cls, data: Any, base: Optional[str]):
+        """The one place a mapping becomes the object: a subclass that reads its
+        mapping differently overrides this and calls ``super()._from_mapping``."""
         data = {} if data is None else data
         if not isinstance(data, dict):
             raise TypeError(f"The YAML configuration of {cls.__name__} must be a mapping, not {data!r}")
@@ -182,9 +188,8 @@ class Configurable:
         if params is not None:
             unknown = sorted(set(data) - set(params))
             if unknown:
-                where = f" ({what})" if what else ""
                 raise TypeError(
-                    f"Unknown key(s) in the YAML configuration of {cls.__name__}{where}: "
+                    f"Unknown key(s) in the YAML configuration of {cls.__name__}: "
                     f"{', '.join(unknown)}. Known: {', '.join(params)}"
                 )
         kwargs = dict(data)

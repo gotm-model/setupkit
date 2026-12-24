@@ -103,6 +103,24 @@ def test_template_round_trip(tmp_path):
     assert (r.rate, r.depths, r.mode) == (1.0, [0.0, 10.0], "linear")
 
 
+class Renamed(Relax):
+    """A subclass that reads its mapping differently (as MBW's sluices and seepage)."""
+
+    @classmethod
+    def _from_mapping(cls, data, base):
+        data = dict(data or {})
+        if "speed" in data:
+            data["rate"] = data.pop("speed")
+        return super()._from_mapping(data, base)
+
+
+def test_subclass_hook(tmp_path):
+    f = tmp_path / "r.yaml"
+    f.write_text("speed: 4.0\nfile: t.dat\n")
+    for r in (Renamed.from_yaml(str(f)), Renamed.from_mapping({"speed": 4.0, "file": "t.dat"}, str(tmp_path))):
+        assert r.rate == 4.0 and r.file == str(tmp_path / "t.dat")
+
+
 def test_helpers():
     assert source_name(("a.yaml", "b", "c")) == "a.yaml: b: c"
     assert resolve_path(["x", "/y"], "/base") == ["/base/x", "/y"]
